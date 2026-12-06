@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Dental Token System — Client Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --surface2:#eef4f2; --ink:#10201c; --muted:#5b6d68; --line:#dce8e4;
+  --teal:#0e7569; --teal-dark:#0a4f47; --teal-light:#e0f2ee; --amber:#d97706; --amber-bg:#fef3c7;
+  --green:#15803d; --green-bg:#dcfce7; --red:#b91c1c; --red-bg:#fee2e2; --blue:#1d4ed8; --blue-bg:#dbeafe;
+  --shadow:0 10px 30px rgba(14,60,52,.08); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1210; --surface:#151e1b; --surface2:#1a2623; --ink:#e8f0ee; --muted:#9ab0aa; --line:#263732; --teal-light:#12332e; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0;line-height:1.1} button,input,select,textarea{font:inherit}
+button,[role="button"],select,input,textarea{min-height:44px}
+a{color:var(--teal)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:13px;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:24px}
+.brand b{font-family:Sora;font-size:18px;display:block}.brand span{font-size:13px;color:var(--muted)}
+.demo-badge{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px}
+.guide{background:var(--teal-dark);color:#fff;border-radius:20px;padding:20px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.guide h1{font-size:28px;letter-spacing:-.02em}.guide p{color:#c7e8e2;margin:8px 0 0}
+.steps{display:grid;gap:10px}.step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;display:flex;gap:10px}.step-num{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--teal-dark);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:20px}.card h3{font-size:16px}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px} input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-teal{background:var(--teal);color:#fff;width:100%}.btn-dark{background:var(--ink);color:var(--bg)}.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}.btn-wa{background:#22c55e;color:#fff}.btn-sm{padding:8px 12px;min-height:38px;font-size:13px;width:auto}
+.stat{padding:16px}.stat b{font-size:32px;font-family:Sora;display:block}.stat span{color:var(--muted);font-size:13px;font-weight:700}
+.pill{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}.pill-wait{background:var(--amber-bg);color:#92400e}.pill-live{background:var(--green-bg);color:var(--green)}.pill-done{background:var(--surface2);color:var(--muted)}.pill-next{background:var(--blue-bg);color:var(--blue)}
+.queue{display:grid;gap:10px;margin-top:14px}.qrow{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface)}
+.token{width:52px;height:52px;border-radius:12px;background:var(--teal-light);display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:18px;flex-shrink:0}
+.qmeta{flex:1;min-width:0}.qmeta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qmeta span{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.success{border:2px solid var(--teal);background:var(--teal-light);border-radius:18px;padding:20px;text-align:center}.success .big{font-size:56px;font-family:Sora;font-weight:800;line-height:1}
+.tv{background:#07231f;color:#fff;border-radius:22px;padding:28px;text-align:center;overflow:hidden}.tv .now{font-size:110px;font-family:Sora;font-weight:800;line-height:.9;color:#5eead4}.tv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;text-align:left}.tv-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
+table{width:100%;border-collapse:collapse} th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px} th{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.lock{font-size:12px;color:var(--muted)} .bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:18px;z-index:50}.modal.open{display:grid}.modal-card{background:var(--surface);max-width:520px;width:100%;border-radius:20px;padding:22px;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:999px;font-weight:700;z-index:60;display:none;max-width:92vw;text-align:center}
+.small{font-size:13px;color:var(--muted)} .mt{margin-top:16px}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.feedback{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feed-btn{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:center;font-weight:800}
+@media(max-width:800px){.guide,.grid2,.grid3,.grid4,.tv-grid,.feedback{grid-template-columns:1fr}.tv .now{font-size:78px}.qrow{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.guide h1{font-size:24px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><div class="logo">🦷</div><div><b>BrightSmile Dental Care</b><span>Booking • Token Queue • Reports — Interactive Demo</span></div></div>
+  <div class="demo-badge">● LIVE DEMO — Try it yourself</div>
+</div></header>
+
+<main class="wrap">
+  <section class="guide">
+    <div><h1>Clinic wale khud chala ke test kar sakte hain — bina login, bina install.</h1><p>Ye wahi system hai jo clinic mein lagega. Neeche 3 steps mein pura flow test karo. Demo data sirf is page par hai — refresh karne par reset ho jata hai.</p></div>
+    <div class="steps">
+      <div class="step"><span class="step-num">1</span><span><b>Patient banke booking karo</b><br><small>Token turant milega</small></span></div>
+      <div class="step"><span class="step-num">2</span><span><b>Dashboard kholo</b><br><small>Wahi booking queue mein dikhegi — Call / Done karo</small></span></div>
+      <div class="step"><span class="step-num">3</span><span><b>TV &amp; Reports dekho</b><br><small>Waiting room screen aur date-wise counts</small></span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Demo views">
+    <button class="tab active" data-view="book">📅 Book Appointment</button>
+    <button class="tab" data-view="status">🎟️ My Token — Live Status</button>
+    <button class="tab" data-view="dashboard">🖥️ Clinic Dashboard</button>
+    <button class="tab" data-view="tv">📺 TV Display</button>
+    <button class="tab" data-view="reports">📊 Reports</button>
+    <button class="tab" data-view="follow">💬 Follow-ups</button>
+  </nav>
+
+  <!-- BOOK -->
+  <section id="view-book" class="view active">
+    <div class="grid2">
+      <div class="card">
+        <h2>Book an appointment</h2><p class="small">Form bharte hi token number mil jayega. Koi app download nahi karna.</p>
+        <form id="bookForm">
+          <label>Patient name</label><input required id="fName" placeholder="e.g. Rahul Sharma" value="">
+          <label>Mobile number</label><input required id="fPhone" placeholder="10-digit mobile" inputmode="tel" maxlength="13">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label>Treatment</label><select id="fTreat"><option>General Checkup</option><option>Cleaning & Polishing</option><option>Tooth Filling</option><option>Root Canal</option><option>Tooth Extraction</option><option>Braces Consultation</option><option>Teeth Whitening</option></select></div>
+            <div><label>Doctor</label><select id="fDoc"><option>Dr. Mehta</option><option>Dr. Khan</option><option>First Available</option></select></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label>Date</label><input type="date" id="fDate" required></div>
+            <div><label>Preferred time</label><select id="fTime"><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option></select></div>
+          </div>
+          <div class="mt"><button class="btn btn-teal" type="submit">Get My Token →</button></div>
+          <p class="small" style="text-align:center">Demo mein payment nahi lagta • WhatsApp par token auto-bhej diya jayega (live version mein)</p>
+        </form>
+      </div>
+      <div>
+        <div id="bookResult"><div class="card"><h3>Aaj ki live queue</h3><p class="small">Abhi clinic mein ye chal raha hai — tumhari booking isme jud jayegi.</p><div id="miniQueue" class="queue"></div></div></div>
+        <div class="card mt"><h3>Patient ko kya milta hai?</h3><ul style="padding-left:18px;color:var(--muted)"><li>Turant token number + estimated time</li><li>Live status — “mere se pehle kitne hain”</li><li>Visit ke baad after-care tips apne page par</li><li>Follow-up date par WhatsApp reminder</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section id="view-status" class="view">
+    <div class="grid2">
+      <div class="card"><h2>Track your token live</h2><p class="small">Token number daalo jo booking par mila tha. Demo ke liye koi bhi waiting token try karo — jaise <b id="sampleToken">—</b></p>
+        <label>Token number</label><input id="trackInput" placeholder="e.g. 14">
+        <div class="mt"><button class="btn btn-teal" onclick="trackToken()">Check Live Status</button></div>
+        <div id="trackResult" class="mt"></div>
+      </div>
+      <div class="card"><h2>After your visit</h2><p class="small">Treatment complete hone ke baad patient yahan feedback deta hai.</p>
+        <div class="feedback mt"><button class="feed-btn" onclick="feedbackHappy()">😊<br>Happy with treatment</button><button class="feed-btn" onclick="feedbackSad()">😟<br>Something was not right</button></div>
+        <div id="feedbackResult" class="mt"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3>Your after-care (example)</h3><p class="small"><b>Root Canal — Day 1:</b> Soft khana khayein, garam cheezon se bachein, prescribed medicine time par lein. Dard 2 din se zyada rahe to clinic ko call karein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <div class="flex between"><div><h2 style="font-size:24px">Clinic Dashboard</h2><p class="small">Reception / Doctor ke liye — bilkul saaf, sirf kaam ki cheezein. Reports alag page par hain.</p></div><div class="flex"><button class="btn btn-ghost btn-sm" onclick="prevPatient()">← Previous</button><button class="btn btn-dark btn-sm" onclick="switchView('reports')">📊 Reports →</button></div></div>
+    <div class="grid4 mt">
+      <div class="card stat"><span>TODAY'S PATIENTS</span><b id="statToday">0</b><span id="statDate"></span></div>
+      <div class="card stat"><span>WAITING</span><b id="statWait">0</b><span>in queue right now</span></div>
+      <div class="card stat"><span>IN TREATMENT</span><b id="statLive">0</b><span>currently in chair</span></div>
+      <div class="card stat"><span>COMPLETED</span><b id="statDone">0</b><span>done today</span></div>
+    </div>
+    <div class="card mt"><div class="flex between"><h3>Today's Queue — Token Order</h3><button class="btn btn-teal btn-sm" onclick="callNext()">▶ Call Next Patient</button></div><div id="dashQueue" class="queue"></div></div>
+  </section>
+
+  <!-- TV -->
+  <section id="view-tv" class="view">
+    <div class="tv">
+      <p style="letter-spacing:.2em;font-weight:800;color:#99f6e4;margin:0">BRIGHTSMILE DENTAL CARE • WAITING ROOM</p>
+      <p class="small" style="color:#a7f3d0">NOW SERVING</p><div class="now" id="tvNow">—</div><p id="tvNowName" style="font-size:20px;font-weight:700"></p>
+      <div class="tv-grid"><div class="tv-box"><b>Next in line</b><div id="tvNext" style="margin-top:10px;display:grid;gap:8px"></div></div><div class="tv-box"><b>Please note</b><p style="color:#d1fae5">Apna token number screen par aane par andar aayein. Token miss ho jaye to reception par batayein — aapko next slot mein adjust kar diya jayega.</p><p style="color:#d1fae5" id="tvClock"></p></div></div>
+    </div><p class="small" style="text-align:center;margin-top:10px">Ye screen clinic ki TV par full-screen chalti hai aur dashboard se apne-aap update hoti hai.</p>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="view-reports" class="view">
+    <div class="flex between"><div><h2 style="font-size:24px">Reports — Patient Counts</h2><p class="small">Doctor ke liye alag page, taaki dashboard saaf rahe. Counts apne-aap calculate hote hain.</p></div><span class="pill pill-live">🔒 Records Locked</span></div>
+    <p class="small" style="background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:12px">🔒 <b>Data lock:</b> Jo din complete ho gaya, uska count change ya delete nahi ho sakta. Isiliye doctor ko hamesha sahi total milta hai — koi entry gayab nahi hoti.</p>
+    <div class="grid4 mt" id="reportCards"></div>
+    <div class="grid2 mt">
+      <div class="card"><h3>Date-wise — Last 14 days</h3><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Day</th><th>Patients</th><th></th></tr></thead><tbody id="dateTable"></tbody></table></div></div>
+      <div><div class="card"><h3>This week — day by day</h3><div id="weekBars" style="display:grid;gap:12px;margin-top:14px"></div></div>
+      <div class="card mt"><h3>Monthly trend — Last 6 months</h3><div id="monthBars" style="display:grid;gap:12px;margin-top:14px"></div></div></div>
+    </div>
+  </section>
+
+  <!-- FOLLOWUPS -->
+  <section id="view-follow" class="view">
+    <h2 style="font-size:24px">Follow-ups &amp; WhatsApp Reminders</h2><p class="small" style="max-width:720px">System khud follow-up list banata hai — kisko kab bulana hai. Demo mein ek tap par WhatsApp message ready ho jata hai. <b>Live version mein</b> clinic ka WhatsApp Business number connect hote hi ye reminders apne-aap chale jayenge (Meta ka per-message charge clinic ke account par lagta hai, isiliye demo mein one-tap rakha hai).</p>
+    <div id="followList" class="queue"></div>
+  </section>
+
+  <p class="small" style="text-align:center;margin:28px 0 8px">BrightSmile Dental Care — Demo System by Dev Studio • Ye demo copy hai; asli system clinic ke server + database par chalega jahan data permanent aur locked rahega.</p>
+</main>
+
+<div class="modal" id="waModal"><div class="modal-card"><div class="flex between"><h3>WhatsApp Reminder — Ready to Send</h3><button class="btn btn-ghost btn-sm" onclick="closeWA()">✕</button></div><p class="small" id="waTo"></p><div style="background:#dcf8c6;color:#111;border-radius:14px;padding:14px;white-space:pre-wrap" id="waMsg"></div><div class="flex mt"><a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Open in WhatsApp →</a><button class="btn btn-ghost" onclick="closeWA()">Close</button></div><p class="small">Live version mein ye message bina tap kiye, sahi din par apne-aap bhej diya jayega.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var patients=[
+ {token:8,name:"Suresh Patil",treat:"Cleaning & Polishing",doc:"Dr. Mehta",time:"10:00 AM",status:"done",phone:"9822011223"},
+ {token:9,name:"Anita Deshmukh",treat:"Tooth Filling",doc:"Dr. Mehta",time:"10:30 AM",status:"done",phone:"9822011224"},
+ {token:10,name:"Mohd. Faizan",treat:"General Checkup",doc:"Dr. Khan",time:"11:00 AM",status:"done",phone:"9822011225"},
+ {token:11,name:"Priya Nair",treat:"Root Canal",doc:"Dr. Mehta",time:"11:30 AM",status:"live",phone:"9822011226"},
+ {token:12,name:"Rahul Sharma",treat:"General Checkup",doc:"Dr. Khan",time:"12:00 PM",status:"waiting",phone:"9822011227"},
+ {token:13,name:"Sneha Kulkarni",treat:"Teeth Whitening",doc:"Dr. Mehta",time:"12:30 PM",status:"waiting",phone:"9822011228"},
+ {token:14,name:"Vikram Joshi",treat:"Braces Consultation",doc:"Dr. Khan",time:"1:00 PM",status:"waiting",phone:"9822011229"}
+];
+var nextToken=15, lastDoneToken=null;
+// deterministic history for past 364 days
+function seededCount(d){ var s=d.getFullYear()*372+d.getMonth()*31+d.getDate(); var r=Math.abs(Math.sin(s)*10000)%1; var day=d.getDay(); if(day===0) return 4+Math.floor(r*5); if(day===6) return 14+Math.floor(r*8); return 12+Math.floor(r*11); }
+function fmt(d){ return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+function dayName(d){ return d.toLocaleDateString('en-IN',{weekday:'long'}); }
+
+function switchView(v){
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.view===v)});
+ document.querySelectorAll('.view').forEach(function(s){s.classList.remove('active')});
+ document.getElementById('view-'+v).classList.add('active'); renderAll(); window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){switchView(t.dataset.view)})});
+
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(function(){t.style.display='none'},3200); }
+function statusPill(p){ if(p.status==='live') return '<span class="pill pill-live">● In Treatment</span>'; if(p.status==='done') return '<span class="pill pill-done">✓ Done</span>'; var idx=patients.filter(function(x){return x.status==='waiting'}).indexOf(p); if(idx===0) return '<span class="pill pill-next">Next</span>'; return '<span class="pill pill-wait">Waiting</span>'; }
+
+function renderAll(){
+ // mini + dashboard queue
+ var html=patients.map(function(p){ return '<div class="qrow"><div class="token">#'+p.token+'</div><div class="qmeta"><b>'+p.name+'</b><span>'+p.treat+' • '+p.doc+' • '+p.time+'</span></div>'+statusPill(p)+'</div>'; }).join('');
+ document.getElementById('miniQueue').innerHTML=html;
+ document.getElementById('dashQueue').innerHTML=patients.map(function(p){
+   var acts='';
+   if(p.status==='waiting') acts='<button class="btn btn-ghost btn-sm" onclick="setStatus('+p.token+',\'live\')">Start</button>';
+   if(p.status==='live') acts='<button class="btn btn-teal btn-sm" onclick="setStatus('+p.token+',\'done\')">✓ Done</button>';
+   return '<div class="qrow"><div class="token">#'+p.token+'</div><div class="qmeta"><b>'+p.name+'</b><span>'+p.treat+' • '+p.doc+'</span></div><div class="actions">'+statusPill(p)+acts+'<button class="btn btn-wa btn-sm" onclick="openWA(\''+p.name.replace(/'/g,"")+'\',\''+p.phone+'\','+p.token+')">WhatsApp</button></div></div>';
+ }).join('');
+ var wait=patients.filter(function(p){return p.status==='waiting'}).length, live=patients.filter(function(p){return p.status==='live'}).length, done=patients.filter(function(p){return p.status==='done'}).length;
+ document.getElementById('statToday').textContent=patients.length; document.getElementById('statWait').textContent=wait; document.getElementById('statLive').textContent=live; document.getElementById('statDone').textContent=done;
+ document.getElementById('statDate').textContent=fmt(new Date())+' • '+dayName(new Date());
+ var sample=patients.find(function(p){return p.status==='waiting'}); document.getElementById('sampleToken').textContent=sample?('#'+sample.token):'—';
+ // TV
+ var cur=patients.find(function(p){return p.status==='live'});
+ document.getElementById('tvNow').textContent=cur?('#'+cur.token):'—'; document.getElementById('tvNowName').textContent=cur?(cur.name+' — please come in'):'';
+ document.getElementById('tvNext').innerHTML=patients.filter(function(p){return p.status==='waiting'}).slice(0,4).map(function(p){return '<div style="font-size:20px;font-weight:800">#'+p.token+' <span style="font-weight:600;font-size:15px;color:#a7f3d0">'+p.name+'</span></div>'}).join('')||'<p>No one waiting</p>';
+ document.getElementById('tvClock').textContent='🕐 '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' • '+fmt(new Date());
+ renderReports(); renderFollow();
+}
+function setStatus(tok,st){ patients.forEach(function(p){ if(st==='live'&&p.status==='live') p.status='waiting'; }); var p=patients.find(function(x){return x.token===tok}); if(p){ if(st==='done') lastDoneToken=tok; p.status=st; } renderAll(); toast('Token #'+tok+' updated'); }
+function callNext(){ var n=patients.find(function(p){return p.status==='waiting'}); if(!n){toast('Queue khaali hai — koi waiting patient nahi');return;} setStatus(n.token,'live'); toast('🔔 Now calling #'+n.token+' — '+n.name); }
+function prevPatient(){ if(lastDoneToken){ setStatus(lastDoneToken,'live'); toast('Pichla patient wapas bula liya — #'+lastDoneToken);} else toast('Abhi koi completed patient nahi hai jise wapas bulayein'); }
+
+document.getElementById('fDate').valueAsDate=new Date();
+document.getElementById('bookForm').addEventListener('submit',function(e){ e.preventDefault();
+ var p={token:nextToken++,name:document.getElementById('fName').value.trim(),phone:document.getElementById('fPhone').value.trim(),treat:document.getElementById('fTreat').value,doc:document.getElementById('fDoc').value,time:document.getElementById('fTime').value,status:'waiting'};
+ if(!p.name||!p.phone){toast('Name aur mobile zaroor bharein');return;} patients.push(p);
+ var ahead=patients.filter(function(x){return x.status==='waiting'}).indexOf(p);
+ document.getElementById('bookResult').innerHTML='<div class="success"><p style="margin:0;font-weight:800;color:var(--teal)">✅ BOOKING CONFIRMED</p><p class="small">Your Token Number</p><div class="big">#'+p.token+'</div><p><b>'+p.name+'</b> • '+p.treat+'<br>'+p.doc+' • '+p.time+' • '+fmt(new Date())+'</p><p class="small">Aapke pehle <b>'+ahead+' patients</b> hain • Approx wait: <b>'+(ahead*15+10)+' mins</b></p><div class="flex" style="justify-content:center"><button class="btn btn-dark btn-sm" onclick="document.getElementById(\'trackInput\').value='+p.token+';switchView(\'status\');trackToken()">Live Status Dekho →</button><button class="btn btn-wa btn-sm" onclick="openWA(\''+p.name.replace(/'/g,"")+'\',\''+p.phone+'\','+p.token+')">WhatsApp par bhejo</button></div></div><div class="card mt"><h3>Next step — Dashboard mein dekho</h3><p class="small">Upar <b>Clinic Dashboard</b> tab kholo — tumhari booking queue ke end mein dikhegi, bilkul jaise reception ko dikhegi.</p><button class="btn btn-teal" onclick="switchView(\'dashboard\')">Dashboard Kholo →</button></div>';
+ renderAll(); toast('🎟️ Token #'+p.token+' mil gaya — '+p.name);
+});
+
+function trackToken(){ var v=parseInt(document.getElementById('trackInput').value,10); var box=document.getElementById('trackResult'); if(!v){box.innerHTML='<p class="small">Pehle token number daalo.</p>';return;}
+ var p=patients.find(function(x){return x.token===v}); if(!p){box.innerHTML='<div class="card" style="box-shadow:none"><b>Token #'+v+' nahi mila.</b><p class="small">Aaj ki list mein ye token nahi hai. Booking wala number check karo.</p></div>';return;}
+ var cur=patients.find(function(x){return x.status==='live'}); var ahead=patients.filter(function(x){return x.status==='waiting'}).indexOf(p);
+ var msg = p.status==='done' ? '✅ Aapka treatment complete ho gaya hai. Neeche feedback de sakte hain.' : p.status==='live' ? '🟢 Aapka number chal raha hai — please andar aayein!' : '⏳ Aapke pehle <b>'+ahead+' patients</b> hain • Approx wait: <b>'+(ahead*15+10)+' mins</b>';
+ var pct = p.status==='done'?100:p.status==='live'?90:Math.max(10,70-ahead*15);
+ box.innerHTML='<div class="card" style="box-shadow:none"><div class="flex between"><b style="font-size:20px">Token #'+p.token+' — '+p.name+'</b>'+statusPill(p)+'</div><p class="small">'+p.treat+' • '+p.doc+'</p><div class="bar"><i style="width:'+pct+'%"></i></div><p>'+msg+'</p><p class="small">Now Serving: <b>'+(cur?('#'+cur.token+' — '+cur.name):'—')+'</b></p></div>';
+}
+function feedbackHappy(){ document.getElementById('feedbackResult').innerHTML='<div class="card" style="box-shadow:none"><b>Thank you! 😊</b><p class="small">Khush patients ko system Google Review par bhejta hai — clinic ki rating badhti hai.</p><a class="btn btn-teal btn-sm" href="https://www.google.com/maps/search/dental+clinic" target="_blank" rel="noopener">★ Google par Review Do (Demo)</a></div>'; }
+function feedbackSad(){ document.getElementById('feedbackResult').innerHTML='<div class="card" style="box-shadow:none"><b>Sorry for the trouble 🙏</b><p class="small">Ye feedback public nahi jayega — seedha clinic owner ko private alert jayega taaki woh personally baat kar sakein.</p><textarea placeholder="Kya dikkat hui, yahan likhein..." rows="3"></textarea><div class="mt"><button class="btn btn-dark btn-sm" onclick="toast(\'Private alert owner ko bhej diya gaya (demo)\')">Send Privately to Owner</button></div></div>'; }
+
+function renderReports(){
+ var today=new Date(); today.setHours(0,0,0,0);
+ function countFor(offset){ var d=new Date(today); d.setDate(d.getDate()-offset); if(offset===0) return patients.length; return seededCount(d); }
+ var week=0,month=0,year=0; for(var i=0;i<365;i++){ var d=new Date(today); d.setDate(d.getDate()-i); var c=countFor(i); year+=c; if(i<7) week+=c; if(d.getMonth()===today.getMonth()&&d.getFullYear()===today.getFullYear()) month+=c; }
+ var cards=[['TODAY',patients.length,fmt(today)],['THIS WEEK',week,'Last 7 days'],['THIS MONTH',month,today.toLocaleDateString('en-IN',{month:'long',year:'numeric'})],['THIS YEAR',year,String(today.getFullYear())+' total']];
+ document.getElementById('reportCards').innerHTML=cards.map(function(c){return '<div class="card stat"><span>'+c[0]+'</span><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'}).join('');
+ var rows=''; for(var j=0;j<14;j++){ var dd=new Date(today); dd.setDate(dd.getDate()-j); rows+='<tr><td>'+fmt(dd)+'</td><td>'+dayName(dd)+'</td><td><b>'+countFor(j)+'</b></td><td class="lock">🔒 Locked</td></tr>'; }
+ document.getElementById('dateTable').innerHTML=rows;
+ var wb=''; var maxW=1; var weekVals=[]; for(var k=6;k>=0;k--){weekVals.push(countFor(k)); if(countFor(k)>maxW)maxW=countFor(k);}
+ weekVals.forEach(function(v,idx){ var dd=new Date(today); dd.setDate(dd.getDate()-(6-idx)); wb+='<div><div class="flex between"><span class="small"><b>'+dd.toLocaleDateString('en-IN',{weekday:'short'})+'</b> '+dd.getDate()+'/'+(dd.getMonth()+1)+'</span><b>'+v+'</b></div><div class="bar"><i style="width:'+Math.round(v/maxW*100)+'%"></i></div></div>'; });
+ document.getElementById('weekBars').innerHTML=wb;
+ var mb=''; for(var m=5;m>=0;m--){ var md=new Date(today.getFullYear(),today.getMonth()-m,1); var sum=0; var dim=new Date(md.getFullYear(),md.getMonth()+1,0).getDate(); for(var dday=1;dday<=dim;dday++){ var cur=new Date(md.getFullYear(),md.getMonth(),dday); if(cur>today) break; if(cur.getTime()===today.getTime()) sum+=patients.length; else sum+=seededCount(cur);} mb+='<div><div class="flex between"><span class="small"><b>'+md.toLocaleDateString('en-IN',{month:'long'})+'</b></span><b>'+sum+' patients</b></div><div class="bar"><i style="width:'+Math.min(100,sum/6)+'%"></i></div></div>'; }
+ document.getElementById('monthBars').innerHTML=mb;
+}
+var follows=[
+ {name:"Kavita Verma",treat:"Cleaning due — 6 month recall",due:"Tomorrow",phone:"9822022001"},
+ {name:"Arjun Mehta",treat:"Root Canal — crown fitting follow-up",due:"In 2 days",phone:"9822022002"},
+ {name:"Farah Sheikh",treat:"Braces — monthly tightening",due:"In 3 days",phone:"9822022003"},
+ {name:"Nilesh Gupta",treat:"Implant checkup",due:"In 5 days",phone:"9822022004"},
+ {name:"Pooja Singh",treat:"Filling review",due:"Next week",phone:"9822022005"}
+];
+function renderFollow(){ document.getElementById('followList').innerHTML=follows.map(function(f){return '<div class="qrow"><div class="token" style="font-size:22px">💬</div><div class="qmeta"><b>'+f.name+'</b><span>'+f.treat+'</span></div><span class="pill pill-wait">'+f.due+'</span><button class="btn btn-wa btn-sm" onclick="openFollowWA(\''+f.name+'\',\''+f.phone+'\',\''+f.treat+'\')">WhatsApp Reminder</button></div>'}).join(''); }
+function openWA(name,phone,token){ var msg='Namaste '+name+' ji, BrightSmile Dental Care se.\n\nAapka token number hai: #'+token+'\nPlease apne time par clinic pahunch jayein. Token live status ke liye reception par sampark karein.\n\n— BrightSmile Dental Care'; showWA(name,phone,msg); }
+function openFollowWA(name,phone,treat){ var msg='Namaste '+name+' ji, BrightSmile Dental Care se reminder.\n\nAapka follow-up due hai: '+treat+'.\nAppointment book karne ke liye reply karein ya clinic par call karein.\n\n— BrightSmile Dental Care'; showWA(name,phone,msg); }
+function showWA(name,phone,msg){ document.getElementById('waTo').textContent='To: '+name+' • '+phone; document.getElementById('waMsg').textContent=msg; document.getElementById('waLink').href='https://wa.me/91'+phone.replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(msg); document.getElementById('waModal').classList.add('open'); }
+function closeWA(){ document.getElementById('waModal').classList.remove('open'); }
+renderAll();
+</script>
+</body>
+</html>
